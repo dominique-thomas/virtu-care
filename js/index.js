@@ -268,17 +268,30 @@ function getResponse(character, categoryKey, scenarioKey) {
   return randomFromArray(category.defaultResponses);
 }
 
+// Helper function used to detect the spoken keyword and group into a category
 function detectCategory(input) {
-
   input = input.trim().toLowerCase().replace(/[^\w\s]/g, "");
-   
+
+  let bestCategory = null;
+  let bestScore = 0;
+
   for (const category in keywords) {
-    if (keywords[category].some(word => input.includes(word))) {
-      return category;
+    let score = 0;
+
+    for (const phrase of keywords[category]) {
+      const pattern = new RegExp(`\\b${phrase}\\b`, "i");
+      if (pattern.test(input)) {
+        score++;
+      }
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestCategory = category;
     }
   }
-  
-  return null;
+
+  return bestCategory;
 }
 
 //Show a random hint
