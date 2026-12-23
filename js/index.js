@@ -2,7 +2,7 @@
  * Project: VirtuCare
  * Description: Handles core logic for voice recognition, session flow, patient responses, and summary feedback generation.
  * Author: Dominique Thomas (github.com/dominique-thomas)
- * License: Shared publicly for demonstration purposes only. Reuse or redistribution not permitted without permission.
+ * Usage: Publicly accessible for demonstration and educational reference. Viewing is permitted; reuse, modification, or redistribution requires prior written permission.
  */
 //-----------------------------------------
 // Global Variables
